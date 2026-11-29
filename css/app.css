@@ -194,3 +194,9 @@ td:first-child{white-space:nowrap;width:56px;text-align:left;padding-left:8px}th
 body{letter-spacing:0}[dir=rtl] .sech h2,[dir=rtl] h3{letter-spacing:0}
 .badge .ico{display:none}
 .fr span:first-child{overflow:visible;text-overflow:clip;min-width:46px;direction:ltr;unicode-bidi:plaintext}
+.rcg{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-bottom:6px}@media(min-width:760px){.rcg{grid-template-columns:1fr 1fr}}
+.rc h3{font-size:1.05rem;font-weight:800;margin:6px 0 10px}.rc p{color:var(--tx2);font-size:.86rem;margin-top:10px;line-height:1.6}
+.rl{list-style:none;display:grid;gap:6px;font-weight:600;font-size:.88rem}.rl li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}.rl li span:first-child{text-align:end}.rl li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rl b{background:var(--card2,#1b242a);padding:2px 10px;border-radius:8px;direction:ltr}
+.rl li span{white-space:normal;overflow:visible;text-overflow:clip}.rl li span:last-child{text-align:start}
+bdi.lt{direction:ltr;unicode-bidi:isolate;display:inline-block;color:var(--tx)}
+.mg2{margin-top:12px;color:var(--lime);font-size:.75rem;font-weight:800;margin-bottom:6px}

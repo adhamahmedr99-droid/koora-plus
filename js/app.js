@@ -55,10 +55,28 @@ function leaguesBlock(){
 function tableBlock(limit){
  const c=state.league,rows=D.table(c);
  return `<section class="card rv">${SectionHeader(D.cname(c)+' '+t('table'),limit?`<a class="btn ghost" href="#/leagues/${c}">${t('View Full Table')}</a>`:'')}`+(rows.length?Standings(c,rows,limit):Empty('No table for this competition','The Champions League table is not shown here yet.'))+`</section>`}
+function recaps(){
+ const ar=lang==='ar',out=[];
+ for(const c of ['PL','PD','SA','BL1','FL1','CL']){
+  const ms=D.matches().filter(m=>m.comp===c&&D.status(m).k==='ft'&&m.hs!=null&&m.as!=null).sort((a,b)=>b.t-a.t);
+  if(!ms.length)continue;
+  const last=ms[0].t,d0=new Date(last).toDateString();
+  const day=ms.filter(m=>new Date(m.t).toDateString()===d0).sort((a,b)=>a.t-b.t);
+  const goals=day.reduce((a,m)=>a+m.hs+m.as,0),top=day.slice().sort((a,b)=>(b.hs+b.as)-(a.hs+a.as))[0];
+  const tb=D.table(c),n=D.cname(c),dt=new Intl.DateTimeFormat(loc(),{weekday:'long',day:'numeric',month:'long'}).format(last);
+  const B=x=>`<bdi>${esc(x)}</bdi>`;let lines=[ar?`${day.length} مباراة، ${goals} أهداف.`:`${day.length} match${day.length>1?'es':''}, ${goals} goal${goals===1?'':'s'}.`];
+  let topRow='';if(top&&top.hs+top.as>0)topRow=`<div class="mg2">${ar?'أكثر مباراة أهدافاً':'Most goals'}</div><ul class="rl"><li><span>${esc(top.home)}</span><b>${top.hs} - ${top.as}</b><span>${esc(top.away)}</span></li></ul>`;
+  if(tb.length>1)lines.push(ar?`المتصدر الآن: ${B(tb[0].team)} برصيد ${tb[0].pts} نقطة، بفارق ${tb[0].pts-tb[1].pts} عن ${B(tb[1].team)}.`:`Table leader now: ${B(tb[0].team)} on ${tb[0].pts} points, ${tb[0].pts-tb[1].pts} ahead of ${B(tb[1].team)}.`);
+  out.push({c,title:(ar?'آخر النتائج: ':'Latest results: ')+n,date:dt,lines,topRow,rows:day.map(m=>`<li><span>${esc(m.home)}</span><b>${m.hs} - ${m.as}</b><span>${esc(m.away)}</span></li>`).join('')});
+ }
+ return out}
+function recapBlock(n){
+ const r=recaps().slice(0,n||99);if(!r.length)return '';
+ return SectionHeader(t('Match Recaps'))+`<div class="rcg">${r.map(x=>`<article class="card rc"><div class="nm2"><span class="tg">${esc(x.date)}</span></div><h3>${esc(x.title)}</h3><ul class="rl">${x.rows}</ul>${x.topRow}<p>${x.lines.join(' ')}</p></article>`).join('')}</div><p class="note" style="margin:8px 0 18px">${t('Recaps are generated automatically from football-data.org results and tables. Nothing is added by hand.')}</p>`}
 function newsBlock(n){
  const cats=['All','Laws','Tactics','Egypt','Africa','Guides'];
  const l=D.GUIDES.filter(g=>state.newsCat==='All'||g[2]===state.newsCat).slice(0,n||99);
- return SectionHeader(t('News & Guides'))+`<div class="pills" style="margin-bottom:14px">`+cats.map(c=>`<button class="pill ${state.newsCat===c?'on':''}" data-nc="${c}">${t(c==='All'?'All News':c)}</button>`).join('')+`</div>`+(l.length?`<div class="ng">${l.map((g,i)=>NewsCard(g,i===0,i%6)).join('')}</div>`:Empty('Nothing here yet',''))+`<p class="note" style="margin-top:12px">${t('These are original Koora Plus guides, not breaking news. We do not publish transfer or injury news until we have an official source for it.')}</p>`}
+ return recapBlock(n?2:0)+SectionHeader(t('News & Guides'))+`<div class="pills" style="margin-bottom:14px">`+cats.map(c=>`<button class="pill ${state.newsCat===c?'on':''}" data-nc="${c}">${t(c==='All'?'All News':c)}</button>`).join('')+`</div>`+(l.length?`<div class="ng">${l.map((g,i)=>NewsCard(g,i===0,i%6)).join('')}</div>`:Empty('Nothing here yet',''))+`<p class="note" style="margin-top:12px">${t('These are original Koora Plus guides, not breaking news. We do not publish transfer or injury news until we have an official source for it.')}</p>`}
 function panel(){
  const c=state.league,tb=D.table(c).slice(0,5),now=Date.now();
  const up=D.matches().filter(m=>D.status(m).k==='up').slice(0,4);
