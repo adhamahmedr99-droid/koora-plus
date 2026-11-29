@@ -34,7 +34,7 @@ function Hero(){
  <div class="hstats">${stats}</div><div class="hfoot"><span>${D.fmtDate(m.t)} &middot; ${D.fmtTime(m.t)} (${t('your time')}) &middot; ${t('MD')} ${m.md||'-'}</span><a class="btn" href="#/matches/${D.dayKey(m.t)}">${t('View Match')} ${ic('arrow')}</a></div></section>`}
 function liveBlock(){
  const live=D.matches().filter(m=>D.status(m).k==='live');
- return SectionHeader(t('Live Matches'),`<a class="btn ghost" href="#/live">${t('View all')}</a>`,live.length)+(live.length?`<div class="mg">${live.map(MatchCard).join('')}</div>`:Empty('No live match data right now','Scores here come from football-data.org snapshots, not a live feed, so we only show LIVE when the data says a match is in play. See results and fixtures below.'))}
+ return SectionHeader(t('Live Matches'),`<a class="btn ghost" href="#/live">${t('View all')}</a>`,live.length)+(live.length?`<div class="mg">${live.map(MatchCard).join('')}</div>`:Empty('No live match data right now','We only show LIVE when a match is actually being played.'))}
 function resultsBlock(){const fin=D.matches().filter(m=>D.status(m).k==='ft').sort((a,b)=>b.t-a.t).slice(0,6);return SectionHeader(t('Latest Results'),`<a class="btn ghost" href="#/matches/fin">${t('View all')}</a>`,fin.length)+(fin.length?`<div class="mg">${fin.map(MatchCard).join('')}</div>`:Empty('No finished matches in the data',''))}
 function compPills(sel){return `<div class="pills" role="tablist" aria-label="Competition">`+[['all',t('All')]].concat(D.comps().map(c=>[c.code,c.n])).map(([k,n])=>`<button class="pill ${state.comp===k?'on':''}" data-comp="${k}" aria-pressed="${state.comp===k}">${n}</button>`).join('')+`</div>`}
 function fixturesBlock(mode){
